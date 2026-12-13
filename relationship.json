@@ -1,0 +1,32 @@
+{
+  "version": "0.1.0",
+  "client": {"vn": "VN-01", "slot": "02"},
+  "provider": {"vn": "VN-02", "generations": [{"generation": 1, "slot": "01"}, {"generation": 2, "slot": "03"}]},
+  "states": ["disabled", "enabled", "revoked"],
+  "between_generations": "absent",
+  "service": {
+    "name": "synthetic-item",
+    "method": "GET",
+    "path": "/item",
+    "item": "blue-pebble",
+    "status": 200,
+    "transport": "single-http-frame-over-owned-observer-exec",
+    "listener": "observer-abstract-unix",
+    "published_ports": [],
+    "initiator": "VN-01",
+    "destination": "VN-02",
+    "requests_per_generation": 1,
+    "reply": "same-transaction-only",
+    "default": "deny"
+  },
+  "timeouts_seconds": {
+    "command": 45,
+    "window": 600,
+    "startup": 8,
+    "socket": 5,
+    "negative": 2,
+    "negative_limit": 4,
+    "transaction": 30,
+    "idle": 180
+  }
+}
